@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WebAuthn/WebAuthn.csproj" />
+    <Project Path="src/YubiKeyServer/YubiKeyServer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WebAuthn.Tests/WebAuthn.Tests.csproj" />
+    <Project Path="tests/YubiKeyServer.Tests/YubiKeyServer.Tests.csproj" />
+  </Folder>
+</Solution>

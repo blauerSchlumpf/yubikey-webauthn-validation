@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\YubiKeyServer\YubiKeyServer.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The software authenticator and the fixture reader from the library tests. -->
+    <Compile Include="..\WebAuthn.Tests\SoftwareAuthenticator.cs" Link="SoftwareAuthenticator.cs" />
+    <Compile Include="..\WebAuthn.Tests\FixtureReplay.cs" Link="FixtureReplay.cs" />
+  </ItemGroup>
+
+</Project>

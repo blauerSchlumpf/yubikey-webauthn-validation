@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YubiKey-Validierung</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <h1>YubiKey-Validierung</h1>
+    <p class="muted">Registrieren und Anmelden mit einem Sicherheitsschlüssel. Der Server prüft jede Antwort selbst:
+        Challenge, Origin, Signatur, Zähler und bei der Registrierung die Attestation gegen die Yubico-Root-Zertifikate.</p>
+
+    <div class="card">
+        <h2>Richtlinie des Servers</h2>
+        <pre id="policy">…</pre>
+    </div>
+
+    <div class="card">
+        <label>Benutzername <input id="user" autocomplete="username webauthn" placeholder="z. B. max"></label>
+        <div class="row">
+            <button id="register">Schlüssel registrieren</button>
+            <button id="login" class="secondary">Anmelden</button>
+        </div>
+        <p id="status"></p>
+        <pre id="result" hidden></pre>
+        <p class="muted">Wenn der Browser fragt, ob die Seite Hersteller und Modell des Sicherheitsschlüssels sehen darf,
+            bitte erlauben. Sonst fehlt die Attestation und der Server lehnt den Schlüssel ab.</p>
+    </div>
+
+    <p class="muted">Echte YubiKey-Antworten als Testdaten aufnehmen: <a href="capture.html">capture.html</a> (nur im Development-Modus).</p>
+</main>
+<script type="module">
+import { post, requireWebAuthnJson, create, get, describeError } from './app.js';
+
+const status = document.getElementById('status');
+const result = document.getElementById('result');
+const user = document.getElementById('user');
+
+fetch('/api/policy').then(r => r.json()).then(p => {
+    document.getElementById('policy').textContent = JSON.stringify(p, null, 2);
+});
+
+function show(ok, text, data) {
+    status.className = ok ? 'ok' : 'err';
+    status.textContent = text;
+    result.hidden = !data;
+    result.textContent = data ? JSON.stringify(data, null, 2) : '';
+}
+
+document.getElementById('register').addEventListener('click', async () => {
+    try {
+        requireWebAuthnJson();
+        status.className = ''; status.textContent = 'Schlüssel berühren …';
+        const begin = await post('/api/register/options', { userName: user.value });
+        const done = await post('/api/register', { session: begin.session, credential: await create(begin.options) });
+        show(true, `Schlüssel für ${done.userName} registriert.`, done.credential);
+    } catch (err) { show(false, describeError(err)); }
+});
+
+document.getElementById('login').addEventListener('click', async () => {
+    try {
+        requireWebAuthnJson();
+        status.className = ''; status.textContent = 'Schlüssel berühren …';
+        const begin = await post('/api/login/options', { userName: user.value });
+        const done = await post('/api/login', { session: begin.session, credential: await get(begin.options) });
+        show(true, `Angemeldet als ${done.userName}.`, done);
+    } catch (err) { show(false, describeError(err)); }
+});
+</script>
+</body>
+</html>

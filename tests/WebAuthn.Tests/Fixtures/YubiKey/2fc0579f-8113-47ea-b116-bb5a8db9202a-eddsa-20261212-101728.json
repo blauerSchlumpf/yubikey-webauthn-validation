@@ -1,0 +1,102 @@
+{
+  "description": "Real hardware key output recorded with /Dev/YubiKey. Replayed by YubiKeyFixtureTests.",
+  "capturedAt": "2026-12-12T10:17:00.0324920\u002B00:00",
+  "rpId": "localhost",
+  "origin": "https://localhost:5001",
+  "userHandle": "tt\u002BS5vc4tJSvQfAIsKkpUw==",
+  "algorithms": [
+    -8
+  ],
+  "userVerification": "preferred",
+  "registration": {
+    "options": {
+      "rp": {
+        "id": "localhost",
+        "name": "AuthServer YubiKey capture"
+      },
+      "user": {
+        "id": "tt-S5vc4tJSvQfAIsKkpUw",
+        "name": "yubikey-capture",
+        "displayName": "YubiKey capture"
+      },
+      "challenge": "mVPYkL-A9TWNPpA9r-aOffFsmN0qXVD_jWLz9gnRhcI",
+      "pubKeyCredParams": [
+        {
+          "type": "public-key",
+          "alg": -8
+        }
+      ],
+      "timeout": 300000,
+      "excludeCredentials": [],
+      "authenticatorSelection": {
+        "authenticatorAttachment": "cross-platform",
+        "residentKey": "discouraged",
+        "requireResidentKey": false,
+        "userVerification": "preferred"
+      },
+      "attestation": "direct"
+    },
+    "response": {
+      "authenticatorAttachment": "cross-platform",
+      "clientExtensionResults": {},
+      "id": "XmKUQq60U23pjHtIwNZR6_xk8k23fdFYTKLW03luuwpgLY8_4fvp73LidxFpreMUKENf3wEazDnK6eipxJYqXvXJTTlYnQ-5bLX9SflDh9aHdpiAMUHWYTyVNSX2AZ5Z6Agp0uRIq2ffx6DzNvhCJclmNmlhEz3kZAyR518okH0",
+      "rawId": "XmKUQq60U23pjHtIwNZR6_xk8k23fdFYTKLW03luuwpgLY8_4fvp73LidxFpreMUKENf3wEazDnK6eipxJYqXvXJTTlYnQ-5bLX9SflDh9aHdpiAMUHWYTyVNSX2AZ5Z6Agp0uRIq2ffx6DzNvhCJclmNmlhEz3kZAyR518okH0",
+      "response": {
+        "attestationObject": "o2NmbXRmcGFja2VkZ2F0dFN0bXSjY2FsZyZjc2lnWEcwRQIhAPhIcu0fUOV5zh95secL2CnhotAw0uNkCvRAZo6sV9OHAiBEj-0Yyj790yA_Qn3bKQsu1Yymhln_eYu8gcZRHfD2WmN4NWOBWQLcMIIC2DCCAcCgAwIBAgIJALA5KjdfOKLrMA0GCSqGSIb3DQEBCwUAMC4xLDAqBgNVBAMTI1l1YmljbyBVMkYgUm9vdCBDQSBTZXJpYWwgNDU3MjAwNjMxMCAXDTE0MDgwMTAwMDAwMFoYDzIwNTAwOTA0MDAwMDAwWjBuMQswCQYDVQQGEwJTRTESMBAGA1UECgwJWXViaWNvIEFCMSIwIAYDVQQLDBlBdXRoZW50aWNhdG9yIEF0dGVzdGF0aW9uMScwJQYDVQQDDB5ZdWJpY28gVTJGIEVFIFNlcmlhbCA5MjU1MTQxNjAwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATBUzDbxw7VyKPri_NcB5oy_eVWBkwkXfQNU1gLc-nLR5EP7xcV93l5aHDpq1wXjOuZA5jBJoWpb6nbhhWOI9nCo4GBMH8wEwYKKwYBBAGCxAoNAQQFBAMFBAMwIgYJKwYBBAGCxAoCBBUxLjMuNi4xLjQuMS40MTQ4Mi4xLjcwEwYLKwYBBAGC5RwCAQEEBAMCBDAwIQYLKwYBBAGC5RwBAQQEEgQQL8BXn4ETR-qxFrtajbkgKjAMBgNVHRMBAf8EAjAAMA0GCSqGSIb3DQEBCwUAA4IBAQABaTFk5Jj2iKM7SQ-rIS9YLEj4xxyJlJ9fGOoidDllzj4z7UpdC2JQ-ucOBPY81JO6hJTwcEkIdwoQPRZO5ZAScmBDNuIizJxqiQct7vF4J6SJHwEexWpF4XztIHtWEmd8JbnlvMw1lMwx-UuD06l11LxkfhK_LN613S91FABcf_ViH6rqmSpHu-II26jWeYEltk0Wf7jvOtRFKkROFBl2WPc2Dg1eRRYOKSJMqQhQn2Bud83uPFxT1H5yT29MKtjy6DJyzP4_UQjhLmuy9NDt-tlbtvfrXbrIitVMRE6oRert0juvM8PPMb6tvVYQfiM2IaYLKChn5yFCywvR9Xa-aGF1dGhEYXRhWOFJlg3liA6MaHQ0Fw9kdmBbj-SuuaKGMseZXPO6gx2XY0UAAAABL8BXn4ETR-qxFrtajbkgKgCAXmKUQq60U23pjHtIwNZR6_xk8k23fdFYTKLW03luuwpgLY8_4fvp73LidxFpreMUKENf3wEazDnK6eipxJYqXvXJTTlYnQ-5bLX9SflDh9aHdpiAMUHWYTyVNSX2AZ5Z6Agp0uRIq2ffx6DzNvhCJclmNmlhEz3kZAyR518okH2kAQEDJyAGIVggnCUw2KfKBHIJz65FImmMHjGYPC-mee7hGU5hI7r_sfQ",
+        "authenticatorData": "SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2NFAAAAAS_AV5-BE0fqsRa7Wo25ICoAgF5ilEKutFNt6Yx7SMDWUev8ZPJNt33RWEyi1tN5brsKYC2PP-H76e9y4ncRaa3jFChDX98BGsw5yunoqcSWKl71yU05WJ0PuWy1_Un5Q4fWh3aYgDFB1mE8lTUl9gGeWegIKdLkSKtn38eg8zb4QiXJZjZpYRM95GQMkedfKJB9pAEBAycgBiFYIJwlMNinygRyCc-uRSJpjB4xmDwvpnnu4RlOYSO6_7H0",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoibVZQWWtMLUE5VFdOUHBBOXItYU9mZkZzbU4wcVhWRF9qV0x6OWduUmhjSSIsIm9yaWdpbiI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDEiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "publicKey": "MCowBQYDK2VwAyEAnCUw2KfKBHIJz65FImmMHjGYPC-mee7hGU5hI7r_sfQ",
+        "publicKeyAlgorithm": -8,
+        "transports": [
+          "nfc",
+          "usb"
+        ]
+      },
+      "type": "public-key"
+    }
+  },
+  "assertion": {
+    "options": {
+      "challenge": "S3RKm2IrM7p9A3KC5Wzq4m4KEMI8CBrT_jJ6iaRoKEw",
+      "timeout": 300000,
+      "rpId": "localhost",
+      "allowCredentials": [
+        {
+          "type": "public-key",
+          "id": "XmKUQq60U23pjHtIwNZR6_xk8k23fdFYTKLW03luuwpgLY8_4fvp73LidxFpreMUKENf3wEazDnK6eipxJYqXvXJTTlYnQ-5bLX9SflDh9aHdpiAMUHWYTyVNSX2AZ5Z6Agp0uRIq2ffx6DzNvhCJclmNmlhEz3kZAyR518okH0"
+        }
+      ],
+      "userVerification": "preferred"
+    },
+    "response": {
+      "authenticatorAttachment": "cross-platform",
+      "clientExtensionResults": {},
+      "id": "XmKUQq60U23pjHtIwNZR6_xk8k23fdFYTKLW03luuwpgLY8_4fvp73LidxFpreMUKENf3wEazDnK6eipxJYqXvXJTTlYnQ-5bLX9SflDh9aHdpiAMUHWYTyVNSX2AZ5Z6Agp0uRIq2ffx6DzNvhCJclmNmlhEz3kZAyR518okH0",
+      "rawId": "XmKUQq60U23pjHtIwNZR6_xk8k23fdFYTKLW03luuwpgLY8_4fvp73LidxFpreMUKENf3wEazDnK6eipxJYqXvXJTTlYnQ-5bLX9SflDh9aHdpiAMUHWYTyVNSX2AZ5Z6Agp0uRIq2ffx6DzNvhCJclmNmlhEz3kZAyR518okH0",
+      "response": {
+        "authenticatorData": "SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAABQ",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUzNSS20ySXJNN3A5QTNLQzVXenE0bTRLRU1JOENCclRfako2aWFSb0tFdyIsIm9yaWdpbiI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDEiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "7cg7QveWqn24W6ay2UsSfJqRqmEkVxa8zbCXcfkSyLsAz-7p1DxkJ7VEHhAmyvJiRROvfsIQqA8y473IYVk0Bg"
+      },
+      "type": "public-key"
+    }
+  },
+  "expected": {
+    "algorithm": "EdDSA",
+    "aaguid": "2fc0579f-8113-47ea-b116-bb5a8db9202a",
+    "attestationFormat": "packed",
+    "attestationType": "Basic",
+    "attestationTrusted": true,
+    "attestationCertificateSubject": "CN=Yubico U2F EE Serial 925514160, OU=Authenticator Attestation, O=Yubico AB, C=SE",
+    "attestationCertificateIssuer": "CN=Yubico U2F Root CA Serial 457200631",
+    "transports": [
+      "nfc",
+      "usb"
+    ],
+    "registrationSignCount": 1,
+    "registrationUserVerified": true,
+    "backupEligible": false,
+    "assertionSignCount": 5,
+    "assertionUserVerified": true
+  }
+}

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Small web server that validates YubiKeys with the WebAuthn library: register and sign in with a
+    security key, plus a Development-only page that records real YubiKey output as test fixtures.
+    Users and credentials are kept in memory only.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WebAuthn\WebAuthn.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The Yubico FIDO roots and intermediates (WebAuthn:TrustAnchorFiles / IntermediateFiles). -->
+    <None Include="..\..\attestation\*.pem" Link="Attestation\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YubiKey-Aufzeichnung</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <h1>YubiKey-Aufzeichnung</h1>
+    <p>Registriert den Sicherheitsschlüssel einmal und meldet sich einmal an. Der Server prüft beide Antworten und
+        speichert sie als Testdaten in <code>tests/WebAuthn.Tests/Fixtures/YubiKey</code>. Es wird kein Benutzer
+        angelegt, und auf dem Schlüssel wird kein residenter Credential gespeichert.</p>
+    <ul class="muted">
+        <li>Seite über <strong>https://localhost:5001</strong> öffnen. Die RP-ID ist der Hostname.</li>
+        <li>Fragt der Browser, ob die Seite Hersteller und Modell des Sicherheitsschlüssels sehen darf, <strong>zulassen</strong>.
+            Sonst entfernt der Browser die Attestierung.</li>
+        <li>EdDSA (Ed25519) braucht YubiKey-Firmware 5.2 oder neuer und einen Browser, der EdDSA an den Schlüssel weitergibt.</li>
+    </ul>
+
+    <div class="card">
+        <div class="row">
+            <label>Algorithmus
+                <select id="alg">
+                    <option value="ES256">ES256 (ECDSA P-256)</option>
+                    <option value="EdDSA">EdDSA (Ed25519)</option>
+                </select>
+            </label>
+            <label>Benutzerverifikation (PIN)
+                <select id="uv">
+                    <option value="preferred">bevorzugt (preferred)</option>
+                    <option value="required">erforderlich (required)</option>
+                    <option value="discouraged">nicht erwünscht (discouraged)</option>
+                </select>
+            </label>
+        </div>
+        <button id="start">Aufzeichnung starten</button>
+        <p id="status" class="muted"></p>
+        <pre id="result" hidden></pre>
+    </div>
+</main>
+<script type="module">
+import { post, requireWebAuthnJson, create, get, describeError } from './app.js';
+
+const status = document.getElementById('status');
+const result = document.getElementById('result');
+
+document.getElementById('start').addEventListener('click', async () => {
+    result.hidden = true;
+    try {
+        requireWebAuthnJson();
+        status.textContent = '1/2: Schlüssel berühren, um ihn zu registrieren …';
+        const begin = await post('/api/capture/register/options', {
+            algorithm: document.getElementById('alg').value,
+            userVerification: document.getElementById('uv').value,
+        });
+        const reg = await post('/api/capture/register', { session: begin.session, credential: await create(begin.options) });
+        result.hidden = false;
+        result.textContent = 'Registrierung:\n' + JSON.stringify(reg.registration, null, 2);
+
+        status.textContent = '2/2: Schlüssel erneut berühren, um sich anzumelden …';
+        const done = await post('/api/capture/assert', { session: begin.session, credential: await get(reg.options) });
+        status.textContent = 'Gespeichert: ' + done.saved;
+        result.textContent = JSON.stringify(done.result, null, 2);
+    } catch (err) {
+        status.textContent = describeError(err);
+    }
+});
+</script>
+</body>
+</html>
